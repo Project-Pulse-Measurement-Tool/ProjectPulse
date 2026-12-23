@@ -6,7 +6,10 @@
       "framework": "vite",
       "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
     },
-    "backend": { "root": "backend/" }
+    "backend": {
+      "root": "backend/",
+      "entrypoint": "config.wsgi:application"
+    }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": { "service": "backend" } },
