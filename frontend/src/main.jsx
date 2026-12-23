@@ -273,4 +273,17 @@ function App() {
   );
 }
 
+// Load Google Analytics 4 only when VITE_GA_MEASUREMENT_ID is configured (e.g. on Vercel).
+const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
+if (GA_ID && typeof document !== "undefined") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
+  document.head.appendChild(s);
+}
+
 createRoot(document.getElementById("root")).render(<App />);

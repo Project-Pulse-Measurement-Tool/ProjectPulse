@@ -102,7 +102,7 @@ class Command(BaseCommand):
             if created:
                 user.set_password(DEMO_PASSWORD)
             if not user.email:
-                user.email = f"{username}@example.com"  # sign in with email (Figma login screen)
+                user.email = f"{username}@gmail.com"  # sign in with email (Figma login screen)
             user.save()
             m, _ = Member.objects.update_or_create(
                 user=user, defaults={"name": name, "role": role, "color": color, "is_lead": username in LEADS}

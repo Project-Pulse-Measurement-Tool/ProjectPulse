@@ -16,7 +16,7 @@ function AuthLayout({ children }) {
   );
 }
 
-const SAMPLE = { email: "aisha@example.com", password: "pulse2026" };
+const SAMPLE = { email: "aisha@gmail.com", password: "pulse2026" };
 
 export function Login() {
   const t = useT();

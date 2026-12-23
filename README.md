@@ -23,8 +23,8 @@ Open http://127.0.0.1:8000.
 
 ### Demo accounts and roles
 
-All seeded accounts use the password `pulse2026`. Sign in with the email (`aisha@example.com`, `talshyn@example.com`,
-`marzhan@example.com`, `ayaulym@example.com`, `sagynysh@example.com`) or just the username (`aisha`, …).
+All seeded accounts use the password `pulse2026`. Sign in with the email (`aisha@gmail.com`, `talshyn@gmail.com`,
+`marzhan@gmail.com`, `ayaulym@gmail.com`, `sagynysh@gmail.com`) or just the username (`aisha`, …).
 `admin` opens the Django admin at `/admin/`.
 
 | Role | Who | Can |
