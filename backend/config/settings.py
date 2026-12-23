@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 import os
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
@@ -96,9 +97,27 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Postgres from DATABASE_URL; SQLite for local development.
+# Postgres from DATABASE_URL (or Supabase's POSTGRES_URL); SQLite for local development.
+def _database_config():
+    url = (
+        os.environ.get('DATABASE_URL')
+        or os.environ.get('POSTGRES_URL')
+        or os.environ.get('POSTGRES_URL_NON_POOLING')
+    )
+    if not url:
+        return dj_database_url.parse(f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=0)
+    parts = urlsplit(url)
+    # Strip Prisma/Supavisor-only query params that psycopg rejects.
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k not in ('pgbouncer', 'supa')]
+    clean_url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+    cfg = dj_database_url.parse(clean_url, conn_max_age=0)
+    if cfg.get('ENGINE') == 'django.db.backends.postgresql':
+        cfg['DISABLE_SERVER_SIDE_CURSORS'] = True
+    return cfg
+
+
 DATABASES = {
-    'default': dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=0)
+    'default': _database_config()
 }
 
 
