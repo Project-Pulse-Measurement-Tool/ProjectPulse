@@ -1,0 +1,7 @@
+Django>=5.2.9,<5.3
+djangorestframework
+requests
+anthropic
+google-genai
+dj-database-url
+psycopg[binary]

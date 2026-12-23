@@ -6,6 +6,7 @@
 The team project "ProjectPulse MVP" uses the real tasks, owners, dates and hours from our course reports
 (A3 Weekly Plan & Fact, A4 competencies plan, A5 charter, A6/A7 Sprint 1 backlog).
 """
+import os
 from datetime import date, datetime, time
 
 from django.contrib.auth.models import User
@@ -15,7 +16,7 @@ from django.utils import timezone
 from core.jira_import import JiraError, import_project
 from core.models import Activity, Member, Project, Subtask, Task
 
-DEMO_PASSWORD = "pulse2026"
+DEMO_PASSWORD = os.environ.get("SEED_PASSWORD") or "pulse2026"
 LEADS = {"sagynysh"}  # team lead accounts: create projects and tasks, delete projects
 
 TEAM = [

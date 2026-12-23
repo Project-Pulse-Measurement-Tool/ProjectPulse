@@ -3,5 +3,11 @@ frontend/dist/
 __pycache__/
 *.pyc
 backend/db.sqlite3
+backend/staticfiles/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
 .claude/
 ./.idea

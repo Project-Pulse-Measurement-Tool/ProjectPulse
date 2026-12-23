@@ -1,6 +1,7 @@
 from collections import Counter, defaultdict
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from django.db import IntegrityError, transaction
@@ -214,7 +215,7 @@ def register(request):
     with transaction.atomic():
         user = User.objects.create_user(username=username, email=email, password=password)
         role = (request.data.get("role") or "Team member").strip()[:60]
-        Member.objects.create(name=name, user=user, role=role, is_lead=role.lower() == "team lead", color=color_for(name))
+        Member.objects.create(name=name, user=user, role=role, is_lead=settings.ALLOW_LEAD_SIGNUP and role.lower() == "team lead", color=color_for(name))
         # No project is shared with a new account: the app opens in an empty state.
     token, _ = Token.objects.get_or_create(user=user)
     return Response({"token": token.key, "user": me_json(user)}, status=201)
